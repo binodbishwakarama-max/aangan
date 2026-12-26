@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Environment & Local Secrets (NEVER COMMIT)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Local fallback storage & SDD scratch
+/.data/
+/.superpowers/
+/raw-samples/
+
+# Debug & OS
+npm-debug.log*
+.DS_Store
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
