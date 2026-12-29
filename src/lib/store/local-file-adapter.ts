@@ -65,7 +65,7 @@ export class LocalFileStorageAdapter implements StorageAdapter {
       filePath ??
       process.env.AANGAN_LOCAL_STORE_PATH ??
       path.join(process.cwd(), ".data", "aangan-store.json");
-    this.filePath = path.resolve(resolved);
+    this.filePath = path.resolve(/*turbopackIgnore: true*/ resolved);
   }
 
   private runSerialized<T>(fn: () => Promise<T>): Promise<T> {

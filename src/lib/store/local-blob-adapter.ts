@@ -83,7 +83,7 @@ export class LocalBlobAdapter implements BlobAdapter {
       baseDir ??
       process.env.AANGAN_LOCAL_BLOB_DIR ??
       path.join(process.cwd(), ".data", "blobs");
-    this.baseDir = path.resolve(resolved);
+    this.baseDir = path.resolve(/*turbopackIgnore: true*/ resolved);
   }
 
   async putMedia(
