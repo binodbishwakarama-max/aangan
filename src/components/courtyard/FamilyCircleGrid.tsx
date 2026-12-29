@@ -82,11 +82,22 @@ export function FamilyCircleGrid({
                   ? `${days} days · Missing you`
                   : `${days} days · Warm soon`;
 
+          const accentBar =
+            missingYou || days >= 7
+              ? "from-[#B84326] to-[#E5A93C]"
+              : days <= 3
+                ? "from-[#2B6249] to-[#6FD3A6]"
+                : "from-[#C98617] to-[#E9CE91]";
+
           return (
             <article
               key={member.id}
-              className="courtyard-card flex flex-col justify-between rounded-2xl p-5"
+              className="courtyard-card courtyard-card-interactive relative flex flex-col justify-between overflow-hidden rounded-2xl p-5"
             >
+              <div
+                aria-hidden="true"
+                className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accentBar}`}
+              />
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">

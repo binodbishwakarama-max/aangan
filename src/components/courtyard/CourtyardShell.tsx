@@ -86,6 +86,8 @@ export function CourtyardShell({
 
   return (
     <div className="min-h-screen pb-16">
+      <div className="dak-top-trim" aria-hidden="true" />
+
       {/* Sticky Courtyard Header */}
       <header className="sticky top-0 z-30 border-b border-[#E3D4BC] bg-[#F6F0E4]/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -187,7 +189,84 @@ export function CourtyardShell({
       </div>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl space-y-10 px-4 pt-8 sm:px-6">
+      <main className="mx-auto max-w-6xl space-y-10 px-4 pt-7 sm:px-6">
+        {/* Editorial Sunlit Courtyard Hero */}
+        <section className="courtyard-hero relative overflow-hidden rounded-3xl p-6 sm:p-8">
+          <div
+            aria-hidden="true"
+            className="font-editorial pointer-events-none absolute -right-4 -bottom-8 select-none text-[140px] leading-none font-bold text-[#C8B08A]/18"
+          >
+            आँगन
+          </div>
+
+          <div className="relative grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="space-y-3 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E9CE91] bg-[#FDF4DF] px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#8C5606] uppercase">
+                <Sparkles className="h-3 w-3 text-[#C98617]" />
+                Track 06 · Call Family More · {courtyard.name}
+              </div>
+              <h2 className="font-editorial text-3xl leading-[1.15] font-semibold text-[#1A2238] sm:text-4xl">
+                Beyond &ldquo;Khana Khaya?&rdquo; — turn your parents&apos; voices
+                and handwritten recipes into real calls home.
+              </h2>
+              <p className="max-w-xl text-sm leading-relaxed text-[#464E63]">
+                Aangan never puts an AI bot on the phone with your parents. It
+                listens to their regional voice notes and handwritten paper,
+                surfaces gentle emotional subtext in ~48ms, and hands you warm
+                reasons to pick up the phone today.
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => scrollToStudio("voice")}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#B84326] px-4 py-2.5 text-xs font-semibold text-[#FFFDF8] shadow-sm transition hover:bg-[#9E351B]"
+                >
+                  <Mic className="h-3.5 w-3.5" />
+                  Try Live Voice Race (saaras + prism + 105b)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToStudio("artifact")}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#C8B08A] bg-[#FFFDF8] px-4 py-2.5 text-xs font-semibold text-[#1A2238] transition hover:bg-[#EFE6D4]"
+                >
+                  <Camera className="h-3.5 w-3.5 text-[#2B6249]" />
+                  Scan Handwritten Recipe
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#323E5E] bg-[#161D30] p-4 text-[#F4EDE0] shadow-lg lg:col-span-5">
+              <div className="flex items-center justify-between border-b border-[#323E5E] pb-2.5">
+                <p className="font-telemetry flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#E5A93C] uppercase">
+                  <Activity className="h-3.5 w-3.5" />
+                  6 Live Sarvam AI Engines
+                </p>
+                <span className="font-telemetry rounded bg-[#1E2740] px-2 py-0.5 text-[10px] text-[#6FD3A6]">
+                  11 Indian Languages
+                </span>
+              </div>
+              <div className="font-telemetry mt-3 grid grid-cols-2 gap-2 text-[11px]">
+                {[
+                  { name: "saaras:v4", role: "Keyterm STT" },
+                  { name: "sarvam-prism", role: "~48ms Subtext" },
+                  { name: "sarvam-105b", role: "Call Sparks" },
+                  { name: "mayura:v1", role: "3-Script Bridge" },
+                  { name: "bulbul:v4-flash", role: "22 Voices TTS" },
+                  { name: "Sarvam Extract", role: "Living Ink BBox" },
+                ].map((eng) => (
+                  <div
+                    key={eng.name}
+                    className="rounded-lg border border-[#323E5E]/80 bg-[#1E2740]/90 px-2.5 py-2"
+                  >
+                    <p className="font-semibold text-[#F4EDE0]">{eng.name}</p>
+                    <p className="text-[10px] text-[#9AA5BE]">{eng.role}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <FamilyCircleGrid
           members={courtyard.members}
           memories={courtyard.memories}
